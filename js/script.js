@@ -44,6 +44,8 @@
 //     console.log(`Food Item ${i}: ${food}, Quantity: ${quantity}`);
 // }
 
+let cart = JSON.parse(localStorage.getItem("biteboxCart")) || [];
+
 function calculateItemTotal(price, quantity) {
   return price * quantity;
 }
@@ -51,17 +53,26 @@ function calculateItemTotal(price, quantity) {
 let cartRows = document.querySelectorAll("#shopping-cart tbody tr");
 
 function calculateSubtotal() {
+  // let subtotal = 0;
+
+  // let cartRows = document.querySelectorAll("#shopping-cart tbody tr");
+
+  // cartRows.forEach(function (row) {
+  //   let price = parseFloat(row.children[1].textContent.replace("₹", ""));
+
+  //   let quantity = parseInt(
+  //     row.querySelector(".quantity-box span").textContent,
+  //   );
+  //   let itemTotal = calculateItemTotal(price, quantity);
+  //   row.children[3].textContent = "₹" + itemTotal.toFixed(2);
+  //   subtotal += itemTotal;
+  // });
+  // return subtotal;
+
   let subtotal = 0;
-  let cartRows = document.querySelectorAll("#shopping-cart tbody tr");
 
-  cartRows.forEach(function (row) {
-    let price = parseFloat(row.children[1].textContent.replace("₹", ""));
-
-    let quantity = parseInt(
-      row.querySelector(".quantity-box span").textContent,
-    );
-    let itemTotal = calculateItemTotal(price, quantity);
-    row.children[3].textContent = "₹" + itemTotal.toFixed(2);
+  cart.forEach(function (item) {
+    let itemTotal = calculateItemTotal(item.price, item.quantity);
     subtotal += itemTotal;
   });
   return subtotal;
@@ -125,8 +136,6 @@ updateOrderSummary();
 
 // MENU PAGE JS ---------------------------------------------------------------------------------------
 
-let cart = [];
-
 let menuContainer = document.getElementById("menu-items");
 
 if (menuContainer) {
@@ -163,22 +172,19 @@ function addToCart(card) {
   } else {
     cart.push(cartItem);
   }
-
+  localStorage.setItem("biteboxCart", JSON.stringify(cart));
   console.log(cart);
-  
-renderCart();
+  renderCart();
 }
 
 let cartBody = document.querySelector("#shopping-cart tbody");
 function renderCart() {
   if (!cartBody) return;
   cartBody.innerHTML = "";
-   if (cart.length === 0) {
+  if (cart.length === 0) {
+    let row = document.createElement("tr");
 
-        let row = document.createElement("tr");
-
-
-        row.innerHTML = `
+    row.innerHTML = `
 
             <td colspan="5">
 
@@ -196,12 +202,10 @@ function renderCart() {
 
         `;
 
+    cartBody.appendChild(row);
 
-        cartBody.appendChild(row);
-
-        return;
-
-    }
+    return;
+  }
 
   cart.forEach(function (item, index) {
     let itemTotal = item.price * item.quantity;
@@ -210,7 +214,7 @@ function renderCart() {
     row.innerHTML = `
       <td>
         <div class="cart-item">
-          <img src="${item.image}" alt="${item.name}" />
+          <img src="${item.image}" alt="${item.name}" width="80" />
         
         <div><h3>${item.name}</h3></div></div>
         
@@ -235,3 +239,52 @@ function renderCart() {
     cartBody.appendChild(row);
   });
 }
+
+function increaseQuantity(index) {
+  cart[index].quantity++;
+  localStorage.setItem("biteboxCart", JSON.stringify(cart));
+  renderCart();
+  updateOrderSummary();
+}
+
+function decreaseQuantity(index) {
+  if (cart[index].quantity > 1) {
+    cart[index].quantity--;
+    localStorage.setItem("biteboxCart", JSON.stringify(cart));
+  }
+  renderCart();
+  updateOrderSummary();
+}
+
+function removefromCart(index) {
+  cart.splice(index, 1);
+  localStorage.setItem("biteboxCart", JSON.stringify(cart));
+  renderCart();
+  updateOrderSummary();
+}
+
+if (cartBody) {
+  cartBody.addEventListener("click", function (event) {
+    let button = event.target.closest("button");
+    if (button) {
+      let index = parseInt(button.dataset.index);
+
+      if (button.classList.contains("increase")) {
+        increaseQuantity(index);
+      }
+      if (button.classList.contains("decrease")) {
+        decreaseQuantity(index);
+      }
+      return;
+    }
+
+    let link = event.target.closest("a");
+    if (link && link.classList.contains("remove-item")) {
+      event.preventDefault();
+      let index = parseInt(link.dataset.index);
+      removefromCart(index);
+    }
+  });
+}
+
+renderCart();
