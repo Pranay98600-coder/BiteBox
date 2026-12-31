@@ -54,6 +54,18 @@
         many more delicious dishes made with premium ingredients.
       </p>
     </section>
+  
+    <input type="text" id="menu-search" placeholder="Search for dishes..." />
+    <button type="button" id="search-button">
+      <img
+        src="assets/icons/search.png"
+        alt="Search Icon"
+        width="18"
+        height="18"
+      />
+      
+    </button>
+
 
     <section id="categories">
       <h2><span></span>Browse Categories<span></span></h2>
@@ -118,7 +130,7 @@
       <div>
         <!-- Menu Item 1 -->
 
-        <article>
+        <article data-category="pizza">
           <span class="tag">Bestseller</span>
 
           <img
@@ -149,7 +161,7 @@
 
         <!-- Menu Item 2 -->
 
-        <article>
+        <article data-category="burger">
           <img src="assets/images/burger.jpg" alt="Cheese Burger" />
 
           <h3>Cheese Burger</h3>
@@ -174,7 +186,7 @@
 
         <!-- Menu Item 3 -->
 
-        <article>
+        <article data-category="pasta">
           <img
             src="assets/images/pasta.jpg"
             alt="Creamy Alfredo Pasta"
@@ -202,7 +214,7 @@
 
         <!-- Menu Item 4 -->
 
-        <article>
+        <article data-category="biryani">
           <span class="tag spicy">Spicy</span>
 
           <img src="assets/images/biryani.jpg" alt="Chicken Biryani" />
@@ -229,7 +241,7 @@
 
         <!-- Menu Item 5 -->
 
-        <article>
+        <article data-category="dessert">
           <img src="assets/images/cake.jpg" alt="Choco Lava Cake" />
 
           <h3>Choco Lava Cake</h3>
@@ -254,7 +266,7 @@
         
         <!-- Menu Item 6 -->
 
-        <article>
+        <article data-category="sandwich">
           <img
             src="assets/images/sandwich.jpg"
             alt="Veg Club Sandwich"
