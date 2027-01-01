@@ -175,7 +175,23 @@ function addToCart(card) {
   localStorage.setItem("biteboxCart", JSON.stringify(cart));
   console.log(cart);
   renderCart();
+  updateCartCount();
 }
+
+function updateCartCount() {
+    let cartCount = 0;
+
+    cart.forEach(function (item) {
+      cartCount += item.quantity;
+    });
+
+    let cartCountElement = document.getElementById("cart-count");
+    if (cartCountElement) {
+      cartCountElement.textContent = cartCount;
+    }
+  }
+
+ 
 
 let cartBody = document.querySelector("#shopping-cart tbody");
 function renderCart() {
@@ -245,6 +261,7 @@ function increaseQuantity(index) {
   localStorage.setItem("biteboxCart", JSON.stringify(cart));
   renderCart();
   updateOrderSummary();
+  updateCartCount();
 }
 
 function decreaseQuantity(index) {
@@ -254,6 +271,7 @@ function decreaseQuantity(index) {
   }
   renderCart();
   updateOrderSummary();
+  updateCartCount();
 }
 
 function removefromCart(index) {
@@ -261,6 +279,7 @@ function removefromCart(index) {
   localStorage.setItem("biteboxCart", JSON.stringify(cart));
   renderCart();
   updateOrderSummary();
+  updateCartCount();
 }
 
 if (cartBody) {
@@ -299,9 +318,11 @@ function clearCart() {
   localStorage.setItem("biteboxCart", JSON.stringify(cart));
   renderCart();
   updateOrderSummary();
+  updateCartCount();
 }
 
 renderCart();
+updateCartCount();
 
 //Searching and Filtering Items in Menu Page-------------------------------------------------------------------------
 
@@ -358,4 +379,67 @@ function filterMenu(category) {
   });
 }
 
+let themeButton = document.getElementById("theme-toggle");
 
+function toggleTheme() {
+  document.body.classList.toggle("dark-theme");
+   let themeIcon = themeButton.querySelector(".theme-icon");
+   let themeText = themeButton.querySelector(".theme-text");
+
+   if (document.body.classList.contains("dark-theme")) {
+    themeIcon.textContent = "🌙";
+    themeText.textContent = "Dark Mode";
+    localStorage.setItem("biteboxTheme", "dark");
+
+   }else{
+    themeIcon.textContent = "☀️";
+    themeText.textContent = "Light Mode";
+    localStorage.setItem("biteboxTheme", "light");
+   }
+}
+
+function loadTheme() {
+  let savedTheme = localStorage.getItem("biteboxTheme");
+
+  document.body.classList.add("theme-loading");
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-theme");
+  }else{
+    document.body.classList.remove("dark-theme");
+  }
+
+  let themeIcon = themeButton.querySelector(".theme-icon");
+  let themeText = themeButton.querySelector(".theme-text");
+
+  if(savedTheme === "dark"){
+    if(themeIcon){
+      themeIcon.textContent = "🌙";
+    }
+  
+  
+  if(themeText){
+    themeText.textContent = "Dark Mode";
+  }
+}else{
+  if(themeIcon){
+    themeIcon.textContent = "☀️";
+  }
+  if(themeText){
+    themeText.textContent = "Light Mode";
+  }
+}
+
+setTimeout(function () {
+  document.body.classList.remove("theme-loading");
+
+},50);
+}
+
+if (themeButton) {
+     themeButton.addEventListener("click",function () {
+            toggleTheme();
+        }
+    );
+}
+loadTheme();
